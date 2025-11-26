@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Image to HTML</title>
+  <link rel="stylesheet" href="style.css">
+</head><body>
+  <div class="container">
+    <h1>AI Image to HTML</h1>
+    <form id="upload-form" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="image">Upload Image:</label>
+        <input type="file" id="image" name="image" accept="image/*" required>
+      </div>
+      <div class="form-group">
+        <label for="prompt">Prompt:</label>
+        <textarea id="prompt" name="prompt" rows="3" placeholder="Describe the desired output..."></textarea>
+      </div>
+      <button type="submit">Generate Code</button>
+    </form>
+
+    <div id="loading" class="hidden">Generating code...</div>
+    <div id="error" class="hidden"></div>
+
+    <div id="result" class="hidden">
+      <h2>Preview</h2>
+      <iframe id="preview"></iframe>
+
+      <h2>Code</h2>
+      <div class="code-tabs">
+        <button class="tab-button active" data-tab="html">HTML</button>
+        <button class="tab-button" data-tab="css">CSS</button>
+        <button class="tab-button" data-tab="js">JavaScript</button>
+      </div>
+      <div id="code-editors">
+        <div id="html-code" class="code-editor active"></div>
+        <div id="css-code" class="code-editor"></div>
+        <div id="js-code" class="code-editor"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.12/ace.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
